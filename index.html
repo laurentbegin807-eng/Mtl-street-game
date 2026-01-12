@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Montreal Street Name Game</title>
+
+  <link
+    href="https://unpkg.com/maplibre-gl@3.6.1/dist/maplibre-gl.css"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <input
+    id="streetInput"
+    placeholder="Entrez une rue de Montréal"
+    autocomplete="off"
+  />
+
+  <div id="score">Score: 0</div>
+  <div id="boroughCounter" style="display:none">0 / 0</div>
+  <div id="feedback"></div>
+  <div id="foundList"></div>
+  <div id="timer">05:00</div>
+
+  <!-- Menu button + panel -->
+  <button id="menuBtn">☰</button>
+
+  <div id="menu">
+    <div class="menu-title">Menu</div>
+    <button id="resetGame">Réinitialiser la partie</button>
+    <button id="timedModeBtn">Mode chrono</button>
+    <button id="boroughsBtn">Mode arrondissements</button>
+    <button id="closeMenu">Fermer</button>
+  </div>
+  
+
+  <!-- IMPORTANT: map div must be its own element, not wrapping anything -->
+ <div id="endOverlay">
+  <div class="endCard">
+    <button id="endClose" class="endClose">×</button>
+    <div class="endTitle">Temps écoulé</div>
+    <div class="endScore">
+      Score : <span id="endScoreValue">0</span>
+    </div>
+    <button id="replayBtn" class="replayBtn">Rejouer</button>
+  </div>
+</div>
+<!-- Arrondissements overlay -->
+<div id="boroughOverlay">
+  <div class="boroughCard">
+    <div class="boroughTitle">Choisir un arrondissement</div>
+    <div id="boroughList"></div>
+    <button id="closeBoroughs">Fermer</button>
+  </div>
+</div>
+
+  <div id="map"></div>
+
+  <!-- Scripts at the very end -->
+  <script src="https://unpkg.com/maplibre-gl@3.6.1/dist/maplibre-gl.js"></script>
+  <script src="./script.js"></script>
+
+</body>
+</html>
